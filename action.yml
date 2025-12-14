@@ -31,7 +31,7 @@ runs:
 
     - name: Restore zimg build cache
       id: zimg-cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v5
       with:
         path: zimg
         key: zimg-build-${{ hashFiles('zimg/configure.ac','zimg/Makefile.am') }}
@@ -39,7 +39,7 @@ runs:
 
     - name: Restore VapourSynth build cache
       id: vs-build-cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v5
       with:
         path: vapoursynth
         key: vapoursynth-build-${{ inputs.vapoursynth-version }}-${{ hashFiles('vapoursynth/configure.ac','vapoursynth/Makefile.am','vapoursynth/setup.py') }}
@@ -47,7 +47,7 @@ runs:
 
     - name: Restore VapourSynth wheel cache
       id: vs-wheel-cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v5
       with:
         path: ~/.cache/pip/wheels
         key: vs-wheels-${{ inputs.vapoursynth-version }}-${{ inputs.python-version }}
@@ -96,21 +96,21 @@ runs:
 
     - name: Save zimg build cache
       if: steps.zimg-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v5
       with:
         key: zimg-build-${{ hashFiles('zimg/configure.ac','zimg/Makefile.am') }}
         path: zimg
 
     - name: Save VapourSynth build cache
       if: steps.vs-build-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v5
       with:
         key: vapoursynth-build-${{ inputs.vapoursynth-version }}-${{ hashFiles('vapoursynth/configure.ac','vapoursynth/Makefile.am','vapoursynth/setup.py') }}
         path: vapoursynth
 
     - name: Save VapourSynth wheel cache
       if: steps.vs-wheel-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v5
       with:
         key: vs-wheels-${{ inputs.vapoursynth-version }}-${{ inputs.python-version }}
         path: ~/.cache/pip/wheels
